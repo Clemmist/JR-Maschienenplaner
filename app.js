@@ -433,10 +433,8 @@ function render() {
   const pending = Object.values(state.profiles).filter((p) => p.role === "pending").length;
   const tabs = [
     ["kalender", "Kalender"],
-    ["leistungen", "Leistungen"],
     ["mein", "Mein Bereich"],
     isAdmin() ? ["maschinen", "Alle Maschinen"] : myMachines().length && ["maschinen", "Meine Maschinen"],
-    isAdmin() && ["auswertung", "Auswertung"],
     isAdmin() && ["admin", pending ? `Verwaltung (${pending})` : "Verwaltung"],
   ].filter(Boolean);
   if (!tabs.some(([k]) => k === state.tab)) state.tab = "kalender";
@@ -1256,7 +1254,7 @@ async function viewAdmin(main) {
 
   async function deleteUser(p) {
     const n = p.full_name || p.email;
-    if (!confirm(`Konto von „${n}“ endgültig löschen?\n\nDie Person kann sich danach nicht mehr anmelden. Ihre Buchungen und Leistungen bleiben als „${n} (ohne Konto)“ erhalten.`)) return;
+    if (!confirm(`Konto von „${n}“ endgültig löschen?\n\nDie Person kann sich danach nicht mehr anmelden. Ihre Buchungen bleiben als „${n} (ohne Konto)“ erhalten.`)) return;
     const { error } = await sb.rpc("admin_delete_user", { p_id: p.id });
     if (error) return toast(errText(error), "err");
     toast(`Konto von ${n} gelöscht.`);
@@ -1299,8 +1297,6 @@ async function viewAdmin(main) {
         const { data: created, error } = await sb.from("machines").insert({
           name: nName.value.trim(),
           description: nDesc.value.trim() || null,
-          usage_unit: nUnit.value || null,
-          meter_base: nMeter.value === "" ? null : Number(nMeter.value),
         }).select("id").single();
         if (error) return toast(errText(error), "err");
         const chosen = nMgrBoxes.filter((x) => x.cb.checked).map((x) => ({ machine_id: created.id, user_id: x.p.id }));
@@ -1316,8 +1312,6 @@ async function viewAdmin(main) {
     nName,
     nDesc,
     nMgr,
-    h("label", {}, "Leistungen erfassen", nUnit),
-    h("label", {}, "Aktueller Zählerstand (optional)", nMeter),
     h("button", { type: "submit" }, "Anlegen")
   );
 
@@ -1350,7 +1344,7 @@ async function viewAdmin(main) {
             return h("label", { class: "check" }, cb, " ", p.full_name || p.email);
           })
         : h("p", { class: "hint" }, "Noch keine freigeschalteten Mitglieder."),
-      h("p", { class: "hint" }, "Verantwortliche dürfen ihre Maschine immer buchen, für andere buchen, sehen alle Buchungen und Leistungen der Maschine und werden bei Buchungen benachrichtigt.")
+      h("p", { class: "hint" }, "Verantwortliche dürfen ihre Maschine immer buchen, für andere buchen, sehen alle Buchungen der Maschine und werden bei Buchungen benachrichtigt.")
     );
     const unit = unitSelect(m.usage_unit);
     const meterNow = m.meter_reading != null ? String(Number(m.meter_reading)) : "";
@@ -1393,8 +1387,6 @@ async function viewAdmin(main) {
         m.name,
         h("span", { class: "hint" },
           " – ", managerNames(m) || "kein Verantwortlicher",
-          unitText ? ` · ${unitText}` : "",
-          unitText && m.meter_reading != null ? ` (Stand ${fmtNum(m.meter_reading)})` : "",
           !m.active ? " · deaktiviert" : ""),
       ],
       h("div", { class: "machine-edit" },
@@ -1402,8 +1394,6 @@ async function viewAdmin(main) {
         name,
         desc,
         mgr,
-        h("label", {}, "Leistungen erfassen", unit),
-        h("label", {}, "Aktueller Zählerstand", meter),
         h("label", { class: "check" }, act, " buchbar (aktiv)"),
         accessBox),
       h(
@@ -1417,10 +1407,7 @@ async function viewAdmin(main) {
               .update({
                 name: name.value.trim(),
                 description: desc.value.trim() || null,
-                usage_unit: unit.value || null,
                 active: act.checked,
-                // Zählerstand nur mitschicken, wenn er geändert wurde
-                ...(meter.value !== meterNow ? { meter_base: meter.value === "" ? null : Number(meter.value) } : {}),
               })
               .eq("id", m.id);
             if (error) return toast(errText(error), "err");
@@ -1566,6 +1553,7 @@ async function respond(e, accept, reason) {
 }
 
 async function checkPending() {
+  return; // JR Maschinenplaner: keine Leistungen, daher nichts zu bestätigen
   if (!isMember()) return;
   if (document.getElementById("modal")?.dataset.locked) return; // Bestätigung ist schon offen
   const { data } = await sb
@@ -1657,7 +1645,7 @@ function pushCard() {
   const testBtn = h("button", { class: "secondary", hidden: true }, "Test-Benachrichtigung senden");
   const offBtn = h("button", { class: "secondary", hidden: true }, "Auf diesem Gerät ausschalten");
   const card = fold("push", "🔔 Benachrichtigungen aufs Handy", h("div", { class: "stack" }, status, onBtn, testBtn, offBtn,
-    h("p", { class: "hint" }, "Du bekommst eine Nachricht, wenn deine Maschine gebucht wird oder jemand für dich Leistungen einträgt. Das muss auf jedem Gerät einzeln eingeschaltet werden.")));
+    h("p", { class: "hint" }, "Du bekommst eine Nachricht, wenn deine Maschine gebucht wird. Das muss auf jedem Gerät einzeln eingeschaltet werden.")));
 
   async function update() {
     onBtn.hidden = testBtn.hidden = offBtn.hidden = true;

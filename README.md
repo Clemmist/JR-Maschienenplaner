@@ -74,6 +74,8 @@ In `impressum.html` und `datenschutz.html` die Platzhalter in [eckigen Klammern]
 
 Live-Adresse: https://jr-maschinenplaner.vercel.app (Vercel-Projekt `jr-maschinenplaner`), Supabase-Projekt `zsylqbrfimuzovmpznjw`.
 
+**JR Maschinenplaner – Unterschied zur Vorlage (17.12.2026):** Die Reiter „Leistungen“ und „Auswertung“, die Felder „Leistungen erfassen“/„Zählerstand“ bei den Maschinen und die Bestätigungs-Abfrage sind in `app.js` ausgeblendet (Tabs entfernt, `checkPending()` kehrt sofort zurück). Datenbank und Code dafür sind noch vorhanden, lassen sich also wieder einschalten.
+
 Dieser Abschnitt hilft Claude oder einem anderen Entwickler, sich schnell wieder einzulesen.
 
 | Datei | Inhalt |

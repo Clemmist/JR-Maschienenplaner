@@ -1,7 +1,7 @@
 {
   "name": "JR Maschinenplaner",
   "short_name": "Maschinen",
-  "description": "Maschinen buchen und Leistungen erfassen",
+  "description": "Maschinen buchen",
   "lang": "de-AT",
   "start_url": "/",
   "scope": "/",
