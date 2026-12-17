@@ -72,6 +72,8 @@ In `impressum.html` und `datenschutz.html` die Platzhalter in [eckigen Klammern]
 
 ## Für die Weiterentwicklung (Technik)
 
+Live-Adresse: https://jr-maschinenplaner.vercel.app (Vercel-Projekt `jr-maschinenplaner`), Supabase-Projekt `zsylqbrfimuzovmpznjw`.
+
 Dieser Abschnitt hilft Claude oder einem anderen Entwickler, sich schnell wieder einzulesen.
 
 | Datei | Inhalt |
