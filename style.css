@@ -329,7 +329,7 @@ body::before {
   z-index: -1;
   background:
     linear-gradient(rgba(245, 244, 239, 0.35), rgba(245, 244, 239, 0.55)),
-    url("hintergrund.jpg") center 62% / cover no-repeat;
+    url("hintergrund-halle.jpg") 42% 70% / cover no-repeat;
 }
 html { background: var(--bg); }
 footer, footer a { color: #333; }
@@ -340,7 +340,7 @@ nav.tabs button:not(.on) { background: rgba(255, 255, 255, 0.85); }
   body::before {
     background:
       linear-gradient(rgba(245, 244, 239, 0.35), rgba(245, 244, 239, 0.55)),
-      url("hintergrund.jpg") center 48% / cover no-repeat;
+      url("hintergrund-halle.jpg") center 60% / cover no-repeat;
   }
 }
 .big-code { font-size: 1.6rem; font-weight: 700; letter-spacing: 2px; text-align: center; background: var(--green-light); border-radius: 8px; padding: 12px; margin: 0; user-select: all; }
