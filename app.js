@@ -132,7 +132,7 @@ const isManagerOf = (m, uid = state.me?.id) => !!m && (state.managers.get(m.id)?
 const managerNames = (m) => managerIds(m).map(personName).sort((a, b) => a.localeCompare(b, "de")).join(", ");
 const myMachines = () => state.machines.filter((m) => isManagerOf(m));
 // Darf ich diese Maschine buchen bzw. benutzen?
-const canUse = (m) => isAdmin() || isManagerOf(m) || state.access.has(m?.id + ":" + state.me?.id);
+const canUse = (m) => isMember(); // JR Maschinenplaner: jedes Mitglied darf alle Maschinen buchen
 const canBookForOthers = (m) => isAdmin() || isManagerOf(m);
 const canEdit = (b) =>
   b.user_id === state.me.id || b.created_by === state.me.id || canBookForOthers(machineById(b.machine_id));
@@ -478,7 +478,7 @@ async function viewKalender(main, current) {
     main.append(
       h("div", { class: "card" }, isAdmin()
         ? "Es sind noch keine Maschinen angelegt. Lege unter „Verwaltung“ die erste Maschine an."
-        : "Dir wurde noch keine Maschine freigegeben. Bitte wende dich an den Administrator.")
+        : "Es sind noch keine Maschinen angelegt. Bitte wende dich an den Administrator.")
     );
     return;
   }
@@ -1219,7 +1219,7 @@ async function viewAdmin(main) {
             h("strong", {}, p.full_name || "(ohne Namen)"),
             h("div", { class: "hint" }, [p.email, p.phone].filter(Boolean).join(" · ")),
             managed.length > 0 && h("div", { class: "hint" }, "Verantwortlich für: ", managed.join(", ")),
-            p.role === "user" && h("div", { class: "hint" }, "Darf buchen: ", [...managed, ...allowed].join(", ") || "noch keine Maschine")
+            false
           ),
           p.role === "pending"
             ? h("div", { class: "actions" },
@@ -1395,7 +1395,7 @@ async function viewAdmin(main) {
         desc,
         mgr,
         h("label", { class: "check" }, act, " buchbar (aktiv)"),
-        accessBox),
+        ),
       h(
         "div",
         { class: "actions" },

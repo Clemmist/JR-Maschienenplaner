@@ -74,7 +74,7 @@ In `impressum.html` und `datenschutz.html` die Platzhalter in [eckigen Klammern]
 
 Live-Adresse: https://jr-maschinenplaner.vercel.app (Vercel-Projekt `jr-maschinenplaner`), Supabase-Projekt `zsylqbrfimuzovmpznjw`.
 
-**JR Maschinenplaner – Unterschied zur Vorlage (17.12.2026):** Die Reiter „Leistungen“ und „Auswertung“, die Felder „Leistungen erfassen“/„Zählerstand“ bei den Maschinen und die Bestätigungs-Abfrage sind in `app.js` ausgeblendet (Tabs entfernt, `checkPending()` kehrt sofort zurück). Datenbank und Code dafür sind noch vorhanden, lassen sich also wieder einschalten.
+**JR Maschinenplaner – Unterschied zur Vorlage (17.12.2026):** Die Reiter „Leistungen“ und „Auswertung“, die Felder „Leistungen erfassen“/„Zählerstand“ bei den Maschinen und die Bestätigungs-Abfrage sind in `app.js` ausgeblendet (Tabs entfernt, `checkPending()` kehrt sofort zurück). Datenbank und Code dafür sind noch vorhanden, lassen sich also wieder einschalten. Außerdem darf jedes freigeschaltete Mitglied alle Maschinen buchen: `supabase/12_alle_duerfen_buchen.sql` setzt `private.can_use()` auf `is_member()`, das Feld „Darf buchen“ in der Verwaltung ist ausgeblendet.
 
 Dieser Abschnitt hilft Claude oder einem anderen Entwickler, sich schnell wieder einzulesen.
 
